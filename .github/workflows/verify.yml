@@ -1,0 +1,21 @@
+name: Verify Disproof & Characterizations (Problem 313255812009)
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Compile and run C++17 verifier
+        run: |
+          g++ -O3 -std=c++17 -Wall -Wextra -Werror verify_313255812009.cpp -o verify
+          ./verify
+
+      - name: Run Python 3 (exact Fraction) verifier
+        run: python3 verify_313255812009.py
